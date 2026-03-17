@@ -13,8 +13,6 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
 
-  if (pathname?.startsWith("/admin")) return null;
-
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", onScroll);
@@ -22,14 +20,16 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { href: "/",          key: "nav.home"     },
-    { href: "/services",  key: "nav.services" },
-    { href: "/barbers",   key: "nav.barbers"  },
-    { href: "/gallery",   key: "nav.gallery"  },
-    { href: "/contacts",  key: "nav.contacts" },
+    { href: "/",         key: "nav.home"     },
+    { href: "/services", key: "nav.services" },
+    { href: "/barbers",  key: "nav.barbers"  },
+    { href: "/gallery",  key: "nav.gallery"  },
+    { href: "/contacts", key: "nav.contacts" },
   ];
 
   const currentLocale = LOCALES.find((l) => l.code === locale);
+
+  if (pathname?.startsWith("/admin")) return null;
 
   return (
     <header
@@ -96,7 +96,11 @@ export default function Navbar() {
             {t("nav.booking")}
           </Link>
 
-          <button className="lg:hidden p-2 text-[#c9963a]" onClick={() => setOpen(!open)} aria-label="Toggle menu">
+          <button
+            className="lg:hidden p-2 text-[#c9963a]"
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+          >
             {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
