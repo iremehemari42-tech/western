@@ -11,6 +11,7 @@ import { useI18n } from "@/i18n";
 import { services } from "@/data/services";
 import { barbers } from "@/data/barbers";
 import { SHOP_CONFIG } from "@/data/booking";
+import { useSettings } from "@/hooks/useSettings";
 import { useBooking } from "@/hooks/useBooking";
 
 function BookingForm() {
@@ -374,6 +375,7 @@ function BookingForm() {
 
 export default function BookingPage() {
   const { t } = useI18n();
+  const { settings } = useSettings();
 
   return (
     <div className="min-h-screen bg-[#1a1a1a] pt-28">
@@ -400,7 +402,7 @@ export default function BookingPage() {
               <div className="font-heading text-xs tracking-widest uppercase text-[#25D366] mb-2">Quick Option</div>
               <h3 className="font-display text-xl font-bold text-[#f5f0e8] mb-3">{t("booking.whatsapp")}</h3>
               <p className="text-[rgba(245,240,232,0.55)] text-sm mb-4">Prefer to chat? Message us directly on WhatsApp.</p>
-              <a href={"https://wa.me/" + SHOP_CONFIG.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(t("booking.whatsapp_message"))}
+              <a href={"https://wa.me/" + settings.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(t("booking.whatsapp_message"))}
                 target="_blank" rel="noopener noreferrer"
                 className="btn w-full justify-center" style={{ background: "#25D366", color: "#fff", border: "2px solid #25D366" }}>
                 Chat on WhatsApp
@@ -410,10 +412,10 @@ export default function BookingPage() {
             <div className="bg-[#222] border border-[rgba(201,150,58,0.15)] rounded p-6 space-y-4 text-sm">
               <div className="font-heading text-xs tracking-widest uppercase text-[#c9963a] mb-1">Contact Info</div>
               {[
-                { label: "Phone",   value: SHOP_CONFIG.phone },
-                { label: "Address", value: "Street 240, BKK1\nPhnom Penh, Cambodia" },
-                { label: "Hours",   value: "Mon–Fri: 9:00–20:00\nSat: 8:00–21:00\nSun: 9:00–18:00" },
-              ].map(({ label, value }) => (
+				  { label: "Phone",   value: settings.phone },
+				  { label: "Address", value: settings.address },
+				  { label: "Hours",   value: "Mon–Fri: " + settings.hours.monday.open + "–" + settings.hours.monday.close + "\nSat: " + settings.hours.saturday.open + "–" + settings.hours.saturday.close + "\nSun: " + settings.hours.sunday.open + "–" + settings.hours.sunday.close },
+				].map(({ label, value }) => (
                 <div key={label}>
                   <div className="text-[rgba(245,240,232,0.4)] text-xs mb-1">{label}</div>
                   <div className="text-[#f5f0e8] whitespace-pre-line leading-relaxed">{value}</div>
