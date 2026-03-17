@@ -39,7 +39,7 @@ export default function AdminSchedules() {
   const { barbers } = useBarbers();
   const [schedules, setSchedules] = useState<Schedule[]>([]);
   const [blocks, setBlocks] = useState<Block[]>([]);
-  const [selectedBarber, setSelectedBarber] = useState(barbers[0].id);
+  const [selectedBarber, setSelectedBarber] = useState("");
   const [loading, setLoading] = useState(true);
   const [saved, setSaved] = useState(false);
   const [showBlockForm, setShowBlockForm] = useState(false);
@@ -56,7 +56,15 @@ export default function AdminSchedules() {
     setLoading(false);
   }, [selectedBarber]);
 
-  useEffect(() => { fetchData(); }, [fetchData]);
+  useEffect(() => {
+	  if (selectedBarber) fetchData();
+	}, [fetchData, selectedBarber]);
+
+	useEffect(() => {
+	  if (barbers.length > 0 && !selectedBarber) {
+		setSelectedBarber(barbers[0].id);
+	  }
+	}, [barbers, selectedBarber]);
 
   const updateSchedule = (dayOfWeek: number, field: string, value: string | boolean) => {
     setSchedules(prev => prev.map(s => s.day_of_week === dayOfWeek ? { ...s, [field]: value } : s));
