@@ -414,7 +414,13 @@ export default function BookingPage() {
               {[
 				  { label: "Phone",   value: settings.phone },
 				  { label: "Address", value: settings.address },
-				  { label: "Hours", value: Object.entries(settings.hours).map(([day, h]) => day.slice(0,3) + ": " + (h.closed ? "Closed" : h.open + "–" + h.close)).join("\n") },
+				  { label: "Hours", value: Object.entries(settings.hours).map(([day, h]) => {
+					  const labels: Record<string, string> = {
+						monday: "Monday", tuesday: "Tuesday", wednesday: "Wednesday",
+						thursday: "Thursday", friday: "Friday", saturday: "Saturday", sunday: "Sunday"
+					  };
+					  return labels[day] + ": " + (h.closed ? "Closed" : h.open + " – " + h.close);
+					}).join("\n") },
 				].map(({ label, value }) => (
                 <div key={label}>
                   <div className="text-[rgba(245,240,232,0.4)] text-xs mb-1">{label}</div>
