@@ -54,6 +54,15 @@ export default function AdminBarbers() {
 
     if (isNew) {
       await supabase.from("barbers").insert(payload);
+      await supabase.from("barber_schedules").insert([
+        { barber_id: id, day_of_week: 0, start_time: "09:00", end_time: "18:00", is_working: false },
+        { barber_id: id, day_of_week: 1, start_time: "09:00", end_time: "20:00", is_working: true  },
+        { barber_id: id, day_of_week: 2, start_time: "09:00", end_time: "20:00", is_working: true  },
+        { barber_id: id, day_of_week: 3, start_time: "09:00", end_time: "20:00", is_working: true  },
+        { barber_id: id, day_of_week: 4, start_time: "09:00", end_time: "20:00", is_working: true  },
+        { barber_id: id, day_of_week: 5, start_time: "09:00", end_time: "21:00", is_working: true  },
+        { barber_id: id, day_of_week: 6, start_time: "09:00", end_time: "18:00", is_working: true  },
+      ]);
     } else {
       await supabase.from("barbers").update(payload).eq("id", editing.id);
     }
