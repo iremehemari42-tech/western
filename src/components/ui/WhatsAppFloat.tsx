@@ -2,15 +2,14 @@
 
 import { useState } from "react";
 import { useI18n } from "@/i18n";
-import { SHOP_CONFIG } from "@/data/booking";
+import { useSettings } from "@/hooks/useSettings";
 
 export default function WhatsAppFloat() {
   const { t } = useI18n();
+  const { settings } = useSettings();
   const [hovered, setHovered] = useState(false);
 
-  const whatsappUrl = `https://wa.me/${SHOP_CONFIG.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
-    t("booking.whatsapp_message")
-  )}`;
+  const whatsappUrl = "https://wa.me/" + settings.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(t("booking.whatsapp_message"));
 
   return (
     <a
