@@ -6,7 +6,8 @@ import { useSettings } from "@/hooks/useSettings";
 
 export default function ContactsPage() {
   const { t } = useI18n();
-  const { settings } = useSettings();
+  const { settings, loading } = useSettings();
+  if (loading) return null;
 
   const GOOGLE_MAPS_URL = "https://maps.google.com/?q=Phnom+Penh+Cambodia";
   const GOOGLE_MAPS_EMBED = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125326.4454!2d104.778!3d11.562!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x310951d554b2e011%3A0x6dbf8f0d8e6f7e00!2sPhnom+Penh%2C+Cambodia!5e0!3m2!1sen!2s!4v1700000000000";

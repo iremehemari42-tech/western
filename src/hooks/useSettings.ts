@@ -21,11 +21,11 @@ export interface ShopSettings {
 }
 
 const DEFAULT: ShopSettings = {
-  phone:     "+855 12 345 678",
-  whatsapp:  "+85512345678",
-  address:   "Street 240, BKK1\nPhnom Penh, Cambodia",
-  email:     "hello@westernbarbershop.com",
-  instagram: "westernbarbershop_pp",
+  phone:     "",
+  whatsapp:  "",
+  address:   "",
+  email:     "",
+  instagram: "",
   hours: {
     monday:    { open: "09:00", close: "20:00", closed: false },
     tuesday:   { open: "09:00", close: "20:00", closed: false },

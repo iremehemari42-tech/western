@@ -7,7 +7,8 @@ import { useSettings } from "@/hooks/useSettings";
 
 export default function Footer() {
   const { t } = useI18n();
-  const { settings } = useSettings();
+  const { settings, loading } = useSettings();
+  if (loading) return null;
   const year = new Date().getFullYear();
 
   const links = [
