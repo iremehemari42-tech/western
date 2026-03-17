@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { useI18n } from "@/i18n";
-import { Plus, Pencil, Trash2, X, Check } from "lucide-react";
+import { supabase } from "@/lib/supabase";
+import { Plus, Pencil, Trash2, X, Check, RefreshCw } from "lucide-react";
 
 interface BarberItem {
   id: string; name: string; role: string; bio: string;
@@ -11,42 +12,84 @@ interface BarberItem {
   experience: number; available: boolean;
 }
 
-const INITIAL: BarberItem[] = [
-  { id: "james-wright", name: "James Wright", role: "Master Barber & Owner", bio: "James founded Western Barber Shop with one mission: bring old-school craft to a new world.", specialties: ["Classic Cuts","Straight Razor Shave","Fade Mastery"], image: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80", instagram: "jameswright_barber", experience: 12, available: true },
-  { id: "david-chen",   name: "David Chen",   role: "Senior Barber",        bio: "David brings a unique blend of Eastern and Western styling techniques.", specialties: ["Modern Styles","Beard Design","Asian Texture"],    image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80", instagram: "davidchen_cuts",      experience: 7,  available: true },
-  { id: "marcus-hall",  name: "Marcus Hall",  role: "Barber",               bio: "Marcus is the go-to artist for skin fades and creative hair designs.", specialties: ["Skin Fades","Hair Tattoos","Afro Styling"],        image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80", instagram: "marcushall_barber",   experience: 5,  available: true },
-  { id: "alex-petrov",  name: "Alex Petrov",  role: "Grooming Specialist",  bio: "Alex is our vintage grooming specialist.", specialties: ["Vintage Styles","Mustache Grooming","Hot Towel"], image: "https://images.unsplash.com/photo-1542178243-bc20204b769f?w=600&q=80", instagram: "alexpetrov_style",   experience: 8,  available: true },
-];
-
 const empty = (): BarberItem => ({ id: "", name: "", role: "Barber", bio: "", specialties: [], image: "", instagram: "", experience: 1, available: true });
 
 export default function AdminBarbers() {
   const { t } = useI18n();
-  const [barbers, setBarbers] = useState<BarberItem[]>(INITIAL);
+  const [barbers, setBarbers] = useState<BarberItem[]>([]);
+  const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<BarberItem | null>(null);
   const [isNew, setIsNew] = useState(false);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [newSpec, setNewSpec] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  const fetchBarbers = useCallback(async () => {
+    const { data } = await supabase.from("barbers").select("*").order("created_at");
+    setBarbers((data || []).map(b => ({ ...b, specialties: b.specialties || [] })));
+    setLoading(false);
+  }, []);
+
+  useEffect(() => { fetchBarbers(); }, [fetchBarbers]);
 
   const openNew  = () => { setEditing(empty()); setIsNew(true); };
-  const openEdit = (b: BarberItem) => { setEditing({...b, specialties: [...b.specialties]}); setIsNew(false); };
+  const openEdit = (b: BarberItem) => { setEditing({...b, specialties: [...(b.specialties || [])]}); setIsNew(false); };
 
-  const save = () => {
+  const save = async () => {
     if (!editing || !editing.name) return;
-    const id = editing.id || editing.name.toLowerCase().replace(/\s+/g, "-");
-    if (isNew) setBarbers(prev => [...prev, {...editing, id}]);
-    else setBarbers(prev => prev.map(b => b.id === editing.id ? editing : b));
-    setEditing(null); setNewSpec("");
+    setSaving(true);
+    const id = editing.id || editing.name.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
+
+    const payload = {
+      id,
+      name: editing.name,
+      role: editing.role,
+      bio: editing.bio,
+      specialties: editing.specialties,
+      image: editing.image,
+      instagram: editing.instagram,
+      experience: editing.experience,
+      available: editing.available,
+    };
+
+    if (isNew) {
+      await supabase.from("barbers").insert(payload);
+    } else {
+      await supabase.from("barbers").update(payload).eq("id", editing.id);
+    }
+
+    setSaving(false);
+    setEditing(null);
+    setNewSpec("");
+    fetchBarbers();
   };
 
-  const remove = (id: string) => { setBarbers(prev => prev.filter(b => b.id !== id)); setDeleteId(null); };
+  const remove = async (id: string) => {
+    await supabase.from("barbers").delete().eq("id", id);
+    setBarbers(prev => prev.filter(b => b.id !== id));
+    setDeleteId(null);
+  };
+
+  const toggleAvailable = async (id: string, current: boolean) => {
+    await supabase.from("barbers").update({ available: !current }).eq("id", id);
+    setBarbers(prev => prev.map(b => b.id === id ? {...b, available: !current} : b));
+  };
+
   const addSpec = () => {
     if (!newSpec.trim() || !editing) return;
     setEditing(e => e ? {...e, specialties: [...e.specialties, newSpec.trim()]} : e);
     setNewSpec("");
   };
-  const removeSpec = (i: number) => { setEditing(e => e ? {...e, specialties: e.specialties.filter((_, idx) => idx !== i)} : e); };
-  const toggleAvailable = (id: string) => { setBarbers(prev => prev.map(b => b.id === id ? {...b, available: !b.available} : b)); };
+
+  const removeSpec = (i: number) => {
+    setEditing(e => e ? {...e, specialties: e.specialties.filter((_, idx) => idx !== i)} : e);
+  };
+
+  if (loading) return (
+    <div className="flex items-center justify-center h-64">
+      <div className="text-[rgba(245,240,232,0.4)] font-heading tracking-wider uppercase text-sm">{t("common.loading")}</div>
+    </div>
+  );
 
   return (
     <div>
@@ -55,7 +98,10 @@ export default function AdminBarbers() {
           <div className="font-heading text-xs tracking-[0.2em] uppercase text-[#c9963a] mb-1">{t("admin.barbers")}</div>
           <h1 className="font-display text-3xl font-bold text-[#f5f0e8]">{t("admin.barbers")}</h1>
         </div>
-        <button onClick={openNew} className="btn btn-primary flex items-center gap-2"><Plus className="w-4 h-4" />{t("admin.add")}</button>
+        <div className="flex gap-2">
+          <button onClick={fetchBarbers} className="btn btn-outline text-xs py-2 px-3"><RefreshCw className="w-4 h-4" /></button>
+          <button onClick={openNew} className="btn btn-primary flex items-center gap-2"><Plus className="w-4 h-4" />{t("admin.add")}</button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -65,7 +111,7 @@ export default function AdminBarbers() {
               {b.image ? (
                 <Image src={b.image} alt={b.name} fill className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500" sizes="112px" />
               ) : (
-                <div className="w-full h-full bg-[#333] flex items-center justify-center text-4xl">✂️</div>
+                <div className="w-full h-full bg-[#333] flex items-center justify-center text-4xl min-h-[120px]">✂️</div>
               )}
             </div>
             <div className="p-4 flex-1">
@@ -75,13 +121,13 @@ export default function AdminBarbers() {
                   <h3 className="font-display text-lg font-bold text-[#f5f0e8]">{b.name}</h3>
                   <div className="text-xs text-[rgba(245,240,232,0.4)] mb-2">{b.experience} {t("barbers.years_exp")}</div>
                 </div>
-                <button onClick={() => toggleAvailable(b.id)}
+                <button onClick={() => toggleAvailable(b.id, b.available)}
                   className={"text-[9px] font-heading tracking-wider uppercase px-2 py-0.5 rounded border transition-all " + (b.available ? "bg-[rgba(37,211,102,0.1)] text-[#25D366] border-[rgba(37,211,102,0.3)]" : "bg-[rgba(139,26,42,0.1)] text-[#e57373] border-[rgba(139,26,42,0.3)]")}>
                   {b.available ? "Active" : t("admin.day_off")}
                 </button>
               </div>
               <div className="flex flex-wrap gap-1 mb-3">
-                {b.specialties.map(s => <span key={s} className="text-[9px] font-heading tracking-wide uppercase bg-[rgba(201,150,58,0.08)] border border-[rgba(201,150,58,0.2)] text-[#c9963a] px-2 py-0.5 rounded-sm">{s}</span>)}
+                {(b.specialties || []).map(s => <span key={s} className="text-[9px] font-heading tracking-wide uppercase bg-[rgba(201,150,58,0.08)] border border-[rgba(201,150,58,0.2)] text-[#c9963a] px-2 py-0.5 rounded-sm">{s}</span>)}
               </div>
               <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                 <button onClick={() => openEdit(b)} className="btn btn-ghost text-xs py-1.5 px-3 flex items-center gap-1"><Pencil className="w-3 h-3" />{t("admin.edit")}</button>
@@ -139,7 +185,9 @@ export default function AdminBarbers() {
               </div>
               <div className="flex gap-3 pt-2">
                 <button onClick={() => { setEditing(null); setNewSpec(""); }} className="btn btn-outline flex-1 justify-center">{t("admin.cancel")}</button>
-                <button onClick={save} className="btn btn-primary flex-1 justify-center flex items-center gap-2"><Check className="w-4 h-4" />{t("admin.save")}</button>
+                <button onClick={save} disabled={saving} className="btn btn-primary flex-1 justify-center flex items-center gap-2">
+                  <Check className="w-4 h-4" />{saving ? t("common.loading") : t("admin.save")}
+                </button>
               </div>
             </div>
           </div>
