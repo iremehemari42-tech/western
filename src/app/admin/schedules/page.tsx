@@ -48,7 +48,11 @@ export default function AdminSchedules() {
       supabase.from("barber_schedules").select("*").eq("barber_id", selectedBarber).order("day_of_week"),
       supabase.from("barber_blocks").select("*").eq("barber_id", selectedBarber).order("date"),
     ]);
-    setSchedules(sch || []);
+    setSchedules((sch || []).map(s => ({
+	  ...s,
+	  start_time: s.start_time.slice(0, 5),
+	  end_time: s.end_time.slice(0, 5),
+	})));
     setBlocks(blk || []);
     setLoading(false);
   }, [selectedBarber]);
@@ -64,13 +68,13 @@ export default function AdminSchedules() {
   const saveSchedules = async () => {
     for (const s of schedules) {
       await supabase.from("barber_schedules").upsert({
-        id: s.id,
-        barber_id: selectedBarber,
-        day_of_week: s.day_of_week,
-        start_time: s.start_time,
-        end_time: s.end_time,
-        is_working: s.is_working,
-      });
+	  id: s.id,
+	  barber_id: selectedBarber,
+	  day_of_week: s.day_of_week,
+	  start_time: s.start_time.slice(0, 5),
+	  end_time: s.end_time.slice(0, 5),
+	  is_working: s.is_working,
+	});
     }
     setSaved(true);
     setTimeout(() => setSaved(false), 2500);
