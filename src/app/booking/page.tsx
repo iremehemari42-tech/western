@@ -280,9 +280,25 @@ function BookingForm() {
       )}
 
       {/* STEP 4 */}
-      {step === 4 && (
-        <div>
-          <h2 className="font-heading text-xl tracking-wide text-[#f5f0e8] uppercase mb-6">{t("booking.step4")}</h2>
+		{step === 4 && (
+		  <div>
+			<h2 className="font-heading text-xl tracking-wide text-[#f5f0e8] uppercase mb-4">{t("booking.step4")}</h2>
+
+			{/* Selected date banner */}
+			{selectedDate && (
+			  <div className="flex items-center gap-3 bg-[rgba(201,150,58,0.1)] border border-[rgba(201,150,58,0.3)] rounded px-5 py-3 mb-6">
+				<Calendar className="w-5 h-5 text-[#c9963a] shrink-0" />
+				<div>
+				  <div className="font-heading text-[10px] tracking-widest uppercase text-[rgba(245,240,232,0.45)]">Selected date</div>
+				  <div className="font-display text-lg font-bold text-[#c9963a]">
+					{selectedDate.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}
+				  </div>
+				</div>
+				<button onClick={() => setStep(3)} className="ml-auto text-xs font-heading tracking-wider uppercase text-[rgba(245,240,232,0.4)] hover:text-[#c9963a] transition-colors">
+				  Change
+				</button>
+			  </div>
+			)}
           {availableSlots.length === 0 ? (
 			  <div className="text-center text-[rgba(245,240,232,0.5)] py-10">
 				<Clock className="w-10 h-10 mx-auto mb-3 opacity-30" />
