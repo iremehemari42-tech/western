@@ -283,11 +283,14 @@ function BookingForm() {
         <div>
           <h2 className="font-heading text-xl tracking-wide text-[#f5f0e8] uppercase mb-6">{t("booking.step4")}</h2>
           {availableSlots.length === 0 ? (
-            <div className="text-center text-[rgba(245,240,232,0.5)] py-10">
-              <Clock className="w-10 h-10 mx-auto mb-3 opacity-30" />
-              <p>{t("booking.no_slots")}</p>
-              <button onClick={() => setStep(3)} className="btn btn-ghost mt-4 text-xs">Change Date</button>
-            </div>
+			  <div className="text-center text-[rgba(245,240,232,0.5)] py-10">
+				<Clock className="w-10 h-10 mx-auto mb-3 opacity-30" />
+				<p>{t("booking.no_slots")}</p>
+				<div className="flex gap-3 justify-center mt-4">
+				  <button onClick={() => setStep(3)} className="btn btn-ghost text-xs">Change Date</button>
+				  <button onClick={findEarliestSlot} className="btn btn-primary text-xs">⚡ Earliest Available</button>
+				</div>
+			  </div>
           ) : (
             <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
               {availableSlots.map((slot) => (

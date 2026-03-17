@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { addDays, startOfDay } from "date-fns";
-import { format } from "date-fns";
+import { addDays, startOfDay, format } from "date-fns";
 import { supabase } from "@/lib/supabase";
 import { TIME_SLOTS } from "@/data/booking";
 
@@ -62,16 +61,22 @@ export function useBooking() {
     if (dayOfWeek === 6) { openHour = 8; closeHour = 21; }
     if (dayOfWeek === 0) { closeHour = 18; }
 
-    return TIME_SLOTS.filter((slot) => {
-      const [h, m] = slot.split(":").map(Number);
-      const slotMinutes = h * 60 + m;
-      const openMinutes = openHour * 60;
-      const closeMinutes = closeHour * 60 - serviceDuration;
+    const now = new Date();
+	const todayStr = format(now, "yyyy-MM-dd");
+	const isToday = date === todayStr;
+	const currentMinutes = now.getHours() * 60 + now.getMinutes() + 5;
 
-      if (slotMinutes < openMinutes || slotMinutes > closeMinutes) return false;
-      if (isSlotBlocked(slot, bookedSlots, serviceDuration)) return false;
-      return true;
-    });
+	return TIME_SLOTS.filter((slot) => {
+	  const [h, m] = slot.split(":").map(Number);
+	  const slotMinutes = h * 60 + m;
+	  const openMinutes = openHour * 60;
+	  const closeMinutes = closeHour * 60 - serviceDuration;
+
+	  if (slotMinutes < openMinutes || slotMinutes > closeMinutes) return false;
+	  if (isToday && slotMinutes < currentMinutes) return false;
+	  if (barberId !== "any" && isSlotBlocked(slot, bookedSlots, serviceDuration)) return false;
+	  return true;
+	});
   }, [getBookedSlots]);
 
   // Создать запись
