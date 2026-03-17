@@ -3,30 +3,27 @@
 import Link from "next/link";
 import { Scissors, MapPin, Phone, Instagram } from "lucide-react";
 import { useI18n } from "@/i18n";
-import { SHOP_CONFIG } from "@/data/booking";
+import { useSettings } from "@/hooks/useSettings";
 
 export default function Footer() {
   const { t } = useI18n();
+  const { settings } = useSettings();
   const year = new Date().getFullYear();
 
   const links = [
-    { href: "/",          key: "nav.home"     },
-    { href: "/services",  key: "nav.services" },
-    { href: "/barbers",   key: "nav.barbers"  },
-    { href: "/gallery",   key: "nav.gallery"  },
-    { href: "/booking",   key: "nav.booking"  },
-    { href: "/contacts",  key: "nav.contacts" },
+    { href: "/",         key: "nav.home"     },
+    { href: "/services", key: "nav.services" },
+    { href: "/barbers",  key: "nav.barbers"  },
+    { href: "/gallery",  key: "nav.gallery"  },
+    { href: "/booking",  key: "nav.booking"  },
+    { href: "/contacts", key: "nav.contacts" },
   ];
 
   return (
     <footer className="bg-[#111] border-t border-[rgba(201,150,58,0.15)]">
-      {/* Barber pole accent */}
       <div className="h-3 barber-stripe" />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-
-          {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 bg-[#c9963a] rounded-sm flex items-center justify-center">
@@ -41,16 +38,16 @@ export default function Footer() {
               {t("footer.tagline")}
             </p>
             <div className="mt-5 flex gap-3">
-              <a
-                href={`https://instagram.com/${SHOP_CONFIG.instagram}`}
+              
+                href={`https://instagram.com/${settings.instagram}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 border border-[rgba(201,150,58,0.3)] rounded flex items-center justify-center text-[#c9963a] hover:bg-[#c9963a] hover:text-[#1a1a1a] transition-all"
               >
                 <Instagram className="w-4 h-4" />
               </a>
-              <a
-                href={`https://wa.me/${SHOP_CONFIG.whatsapp.replace(/\D/g,'')}`}
+              
+                href={`https://wa.me/${settings.whatsapp.replace(/\D/g, "")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 border border-[rgba(201,150,58,0.3)] rounded flex items-center justify-center text-[#c9963a] hover:bg-[#25D366] hover:border-[#25D366] hover:text-white transition-all text-xs font-bold"
@@ -60,7 +57,6 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
           <div>
             <h4 className="font-heading text-xs tracking-[0.2em] uppercase text-[#c9963a] mb-5">
               {t("footer.links")}
@@ -80,7 +76,6 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact Info */}
           <div>
             <h4 className="font-heading text-xs tracking-[0.2em] uppercase text-[#c9963a] mb-5">
               {t("contacts.badge")}
@@ -88,25 +83,28 @@ export default function Footer() {
             <ul className="space-y-3 text-sm">
               <li className="flex gap-3 text-[rgba(245,240,232,0.6)]">
                 <MapPin className="w-4 h-4 text-[#c9963a] shrink-0 mt-0.5" />
-                <span className="whitespace-pre-line">{t("contacts.address")}</span>
+                <span className="whitespace-pre-line">{settings.address}</span>
               </li>
               <li className="flex gap-3 text-[rgba(245,240,232,0.6)]">
                 <Phone className="w-4 h-4 text-[#c9963a] shrink-0 mt-0.5" />
-                <a href={`tel:${SHOP_CONFIG.phone}`} className="hover:text-[#c9963a] transition-colors">
-                  {SHOP_CONFIG.phone}
+                <a href={`tel:${settings.phone}`} className="hover:text-[#c9963a] transition-colors">
+                  {settings.phone}
                 </a>
               </li>
             </ul>
             <div className="mt-4 text-[rgba(245,240,232,0.5)] text-xs leading-relaxed">
-              <div>{t("contacts.hours.mon_fri")}</div>
-              <div>{t("contacts.hours.saturday")}</div>
-              <div>{t("contacts.hours.sunday")}</div>
+              {Object.entries(settings.hours).map(([day, h]) => (
+                !h.closed && (
+                  <div key={day} className="capitalize">
+                    {day}: {h.open} – {h.close}
+                  </div>
+                )
+              ))}
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom bar */}
       <div className="border-t border-[rgba(201,150,58,0.1)] py-5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-[rgba(245,240,232,0.35)] text-xs">
           <span>© {year} Western Barber Shop. {t("footer.rights")}</span>

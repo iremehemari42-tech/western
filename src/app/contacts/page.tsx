@@ -2,20 +2,39 @@
 
 import { MapPin, Phone, Clock, Instagram, ExternalLink } from "lucide-react";
 import { useI18n } from "@/i18n";
-import { SHOP_CONFIG } from "@/data/booking";
+import { useSettings } from "@/hooks/useSettings";
+
+const DAY_LABELS: Record<string, string> = {
+  monday:    "Mon – Fri",
+  tuesday:   "",
+  wednesday: "",
+  thursday:  "",
+  friday:    "",
+  saturday:  "Saturday",
+  sunday:    "Sunday",
+};
 
 export default function ContactsPage() {
   const { t } = useI18n();
+  const { settings, loading } = useSettings();
 
-  const hours = [
-    { day: t("contacts.hours.mon_fri"),  days: "Mon – Fri"  },
-    { day: t("contacts.hours.saturday"), days: "Saturday"   },
-    { day: t("contacts.hours.sunday"),   days: "Sunday"     },
+  const GOOGLE_MAPS_URL = "https://maps.google.com/?q=Phnom+Penh+Cambodia";
+  const GOOGLE_MAPS_EMBED = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125326.4454!2d104.778!3d11.562!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x310951d554b2e011%3A0x6dbf8f0d8e6f7e00!2sPhnom+Penh%2C+Cambodia!5e0!3m2!1sen!2s!4v1700000000000";
+
+  // Build display hours — group Mon-Fri together
+  const monFri = ["monday","tuesday","wednesday","thursday","friday"];
+  const monFriHour = settings.hours.monday;
+  const satHour = settings.hours.saturday;
+  const sunHour = settings.hours.sunday;
+
+  const hoursDisplay = [
+    { label: "Mon – Fri", hour: monFriHour },
+    { label: "Saturday",  hour: satHour    },
+    { label: "Sunday",    hour: sunHour    },
   ];
 
   return (
     <div className="min-h-screen bg-[#1a1a1a] pt-28">
-      {/* Header */}
       <div className="relative bg-[#111] border-b border-[rgba(201,150,58,0.15)] py-20 overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-1 barber-stripe" />
         <div className="absolute inset-0" style={{
@@ -31,9 +50,7 @@ export default function ContactsPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
         <div className="grid lg:grid-cols-2 gap-12">
-
-          {/* Left — Info Cards */}
-          <div className="space-y-6">
+          <div className="flex flex-col gap-6">
             {/* Address */}
             <div className="card p-7">
               <div className="flex items-start gap-4">
@@ -45,10 +62,10 @@ export default function ContactsPage() {
                     {t("contacts.address_label")}
                   </div>
                   <p className="text-[#f5f0e8] font-body whitespace-pre-line leading-relaxed">
-                    {t("contacts.address")}
+                    {settings.address}
                   </p>
-                  <a
-                    href={SHOP_CONFIG.google_maps_url}
+                  
+                    href={GOOGLE_MAPS_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-[#c9963a] text-xs font-heading tracking-wider uppercase mt-3 hover:text-[#e2b05a] transition-colors"
@@ -70,15 +87,15 @@ export default function ContactsPage() {
                   <div className="font-heading text-xs tracking-widest uppercase text-[#c9963a] mb-1">
                     {t("contacts.phone_label")}
                   </div>
-                  <a
-                    href={`tel:${SHOP_CONFIG.phone}`}
+                  
+                    href={`tel:${settings.phone}`}
                     className="text-[#f5f0e8] font-body text-lg hover:text-[#c9963a] transition-colors"
                   >
-                    {SHOP_CONFIG.phone}
+                    {settings.phone}
                   </a>
                   <div className="mt-3">
-                    <a
-                      href={`https://wa.me/${SHOP_CONFIG.whatsapp.replace(/\D/g, "")}`}
+                    
+                      href={`https://wa.me/${settings.whatsapp.replace(/\D/g, "")}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 text-xs font-heading tracking-wider uppercase text-[#25D366] hover:text-[#1db954] transition-colors"
@@ -104,10 +121,12 @@ export default function ContactsPage() {
                     {t("contacts.hours_label")}
                   </div>
                   <div className="space-y-2">
-                    {hours.map(({ day }) => (
-                      <div key={day} className="flex justify-between text-sm border-b border-[rgba(201,150,58,0.08)] pb-2 last:border-0 last:pb-0">
-                        <span className="text-[rgba(245,240,232,0.55)]">{day.split(":")[0]}</span>
-                        <span className="text-[#f5f0e8] font-medium">{day.split(":").slice(1).join(":").trim()}</span>
+                    {hoursDisplay.map(({ label, hour }) => (
+                      <div key={label} className="flex justify-between text-sm border-b border-[rgba(201,150,58,0.08)] pb-2 last:border-0 last:pb-0">
+                        <span className="text-[rgba(245,240,232,0.55)]">{label}</span>
+                        <span className="text-[#f5f0e8] font-medium">
+                          {hour.closed ? "Closed" : `${hour.open} – ${hour.close}`}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -121,24 +140,24 @@ export default function ContactsPage() {
                 {t("contacts.follow")}
               </div>
               <div className="flex gap-3">
-                <a
-                  href={`https://instagram.com/${SHOP_CONFIG.instagram}`}
+                
+                  href={`https://instagram.com/${settings.instagram}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 bg-[rgba(201,150,58,0.08)] border border-[rgba(201,150,58,0.2)] rounded px-4 py-3 text-[#c9963a] text-sm font-heading tracking-wider uppercase hover:bg-[rgba(201,150,58,0.15)] transition-colors"
                 >
                   <Instagram className="w-4 h-4" />
-                  @{SHOP_CONFIG.instagram}
+                  @{settings.instagram}
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Right — Google Maps */}
+          {/* Map */}
           <div className="flex flex-col gap-6">
             <div className="rounded overflow-hidden border border-[rgba(201,150,58,0.2)] flex-1 min-h-[400px]">
               <iframe
-                src={SHOP_CONFIG.google_maps_embed}
+                src={GOOGLE_MAPS_EMBED}
                 width="100%"
                 height="100%"
                 style={{ border: 0, minHeight: "400px" }}
@@ -148,8 +167,6 @@ export default function ContactsPage() {
                 title="Western Barber Shop location"
               />
             </div>
-
-            {/* Quick Book */}
             <div
               className="rounded p-8 text-center relative overflow-hidden"
               style={{ background: "linear-gradient(135deg, rgba(201,150,58,0.15) 0%, rgba(139,26,42,0.1) 100%)", border: "1px solid rgba(201,150,58,0.25)" }}
@@ -160,11 +177,9 @@ export default function ContactsPage() {
                 Book your appointment and we'll have everything ready when you arrive.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <a href="/booking" className="btn btn-primary">
-                  Book Online
-                </a>
-                <a
-                  href={`https://wa.me/${SHOP_CONFIG.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent("Hello! I'd like to book a haircut at Western Barber Shop.")}`}
+                <a href="/booking" className="btn btn-primary">Book Online</a>
+                
+                  href={`https://wa.me/${settings.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent("Hello! I'd like to book a haircut at Western Barber Shop.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn"
