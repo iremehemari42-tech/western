@@ -212,10 +212,10 @@ export default function AdminBookings() {
 							value={b.status}
 							onChange={e => updateStatus(b.id, e.target.value)}
 							className={"text-[10px] font-heading tracking-wider uppercase px-2 py-1 rounded border outline-none cursor-pointer " + st.color}
-							style={{background: "#222"}}
+							style={{background: "#1a1a1a"}}
 						  >
 							{STATUSES.map(s => (
-							  <option key={s.key} value={s.key}>{s.label}</option>
+							  <option key={s.key} value={s.key} style={{color: "#f5f0e8", background: "#1a1a1a"}}>{s.label}</option>
 							))}
 						  </select>
 						</td>
