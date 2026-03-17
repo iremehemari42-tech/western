@@ -11,7 +11,7 @@
     "tagline": "2018年创立 · 金边",
     "title": "经典美容",
     "title_accent": "艺术之道",
-    "subtitle": "传统与现代风格的完美融合。在金边中心享受顶级剪发、热毛巾刮脸和专业护理服务。",
+    "subtitle": "传统与现代风格的完美融合。在金边中心享受顶级剪发服务。",
     "cta_book": "预约服务",
     "cta_services": "我们的服务",
     "scroll": "向下滚动"
@@ -19,7 +19,7 @@
   "intro": {
     "badge": "成立于2018年",
     "title": "西方工艺，\n东方情怀",
-    "body": "我们将正宗的西方理发店体验带到金边。从精准的渐变剪发到经典直刀刮脸，每项服务都以关爱、专业技术和对工艺的热情来完成。",
+    "body": "我们将正宗的西方理发店体验带到金边。",
     "stat1_num": "5000+",
     "stat1_label": "满意客户",
     "stat2_num": "4",
@@ -35,26 +35,11 @@
     "min": "分钟",
     "book_this": "预约此服务",
     "view_all": "查看所有服务",
-    "mens_haircut": {
-      "name": "男士理发",
-      "description": "根据您的脸型和生活方式量身定制的精准剪发。包括咨询、洗发、剪发和使用高端产品造型。"
-    },
-    "haircut_beard": {
-      "name": "理发 + 胡须护理",
-      "description": "我们最受欢迎的组合服务。完整理发搭配专业胡须造型、修剪和热毛巾收尾。"
-    },
-    "kids_haircut": {
-      "name": "儿童理发",
-      "description": "为12岁以下男孩提供耐心有趣的服务。我们确保每个孩子离开时都看起来帅气、感觉很酷。"
-    },
-    "wash_styling": {
-      "name": "洗发 + 造型",
-      "description": "使用高端洗发水深层清洁、护发素护理、吹干和专业造型，适合任何场合。"
-    },
-    "mustache_grooming": {
-      "name": "胡须修整",
-      "description": "精准修整和塑造胡须。包括修剪、蜡选项和热毛巾护理。"
-    }
+    "mens_haircut": { "name": "男士理发", "description": "根据您的脸型和生活方式量身定制的精准剪发。" },
+    "haircut_beard": { "name": "理发 + 胡须护理", "description": "我们最受欢迎的组合服务。" },
+    "kids_haircut": { "name": "儿童理发", "description": "为12岁以下男孩提供耐心有趣的服务。" },
+    "wash_styling": { "name": "洗发 + 造型", "description": "使用高端洗发水深层清洁、专业造型。" },
+    "mustache_grooming": { "name": "胡须修整", "description": "精准修整和塑造胡须。" }
   },
   "barbers": {
     "badge": "认识我们的团队",
@@ -62,18 +47,10 @@
     "subtitle": "专注于技艺的熟练工匠",
     "years_exp": "年经验",
     "book_with": "预约",
-    "james": {
-      "bio": "James创立西方理发店，使命只有一个：将老派工艺带入新世界。在伦敦和纽约受训，专注于经典剪发和精准直刀刮脸。"
-    },
-    "david": {
-      "bio": "David融合了东西方造型技术。他对细节的关注和处理各类发质的能力使他深受客户喜爱。"
-    },
-    "marcus": {
-      "bio": "Marcus是皮肤渐变和创意发型设计的专家艺术家。几何精准度和时尚眼光使他在业内独树一帜。"
-    },
-    "alex": {
-      "bio": "Alex是我们的复古造型专家。从1920年代的飞机头到现代垂直发型，他懂得如何尊重传统同时保持新鲜感。"
-    }
+    "james": { "bio": "James创立西方理发店，使命只有一个：将老派工艺带入新世界。" },
+    "david": { "bio": "David融合了东西方造型技术。" },
+    "marcus": { "bio": "Marcus是皮肤渐变和创意发型设计的专家艺术家。" },
+    "alex": { "bio": "Alex是我们的复古造型专家。" }
   },
   "gallery": {
     "badge": "我们的作品",
@@ -117,9 +94,9 @@
     "phone_label": "电话",
     "hours_label": "营业时间",
     "hours": {
-      "mon_fri": "周一至周五：上午9:00 – 晚上8:00",
-      "saturday": "周六：上午8:00 – 晚上9:00",
-      "sunday": "周日：上午9:00 – 下午6:00"
+      "mon_fri": "周一至周五：9:00 – 20:00",
+      "saturday": "周六：8:00 – 21:00",
+      "sunday": "周日：9:00 – 18:00"
     },
     "follow": "关注我们",
     "get_directions": "获取路线"
@@ -137,65 +114,64 @@
     "back": "返回",
     "popular": "热门"
   },
-"admin": {
-  "stats": "统计",
-  "bookings": "预约",
-  "services": "服务",
-  "barbers": "理发师",
-  "schedules": "排班",
-  "settings": "设置",
-  "logout": "退出",
-  "back_to_site": "返回网站",
-  "add": "添加",
-  "save": "保存",
-  "saved": "已保存!",
-  "cancel": "取消",
-  "delete": "删除",
-  "edit": "编辑",
-  "reschedule": "改期",
-  "language": "语言",
-  "today": "今天",
-  "this_week": "本周",
-  "total_clients": "总客户",
-  "revenue": "收入(估计)",
-  "todays_schedule": "今日日程",
-  "popular_services": "热门服务",
-  "barber_stats": "理发师统计",
-  "no_bookings": "未找到预约",
-  "no_upcoming": "没有即将到来的预约",
-  "no_data": "暂无数据",
-  "search": "按姓名或电话搜索",
-  "all_barbers": "所有理发师",
-  "all_statuses": "所有状态",
-  "reset": "重置",
-  "showing": "显示",
-  "of": "/",
-  "records": "条记录",
-  "new_booking": "新预约",
-  "select_service": "选择服务",
-  "select_barber": "选择理发师",
-  "client_name": "客户姓名",
-  "phone": "电话",
-  "date": "日期",
-  "time": "时间",
-  "reason": "原因",
-  "working_days": "工作日",
-  "blocks": "封锁",
-  "day_off": "休息日",
-  "add_block": "添加封锁",
-  "no_blocks": "没有封锁",
-  "general": "基本",
-  "hours": "营业时间",
-  "security": "安全",
-  "password": "密码",
-  "confirm_delete": "删除此项目?",
-  "cannot_undo": "此操作无法撤销",
-  "call": "致电",
-  "status_pending": "待处理",
-  "status_confirmed": "已确认",
-  "status_arrived": "已到达",
-  "status_noshow": "未出现",
-  "status_cancelled": "已取消"
-},
-"admin": {...}
+  "admin": {
+    "stats": "统计",
+    "bookings": "预约",
+    "services": "服务",
+    "barbers": "理发师",
+    "schedules": "排班",
+    "settings": "设置",
+    "logout": "退出",
+    "back_to_site": "返回网站",
+    "add": "添加",
+    "save": "保存",
+    "saved": "已保存!",
+    "cancel": "取消",
+    "delete": "删除",
+    "edit": "编辑",
+    "reschedule": "改期",
+    "language": "语言",
+    "today": "今天",
+    "this_week": "本周",
+    "total_clients": "总客户",
+    "revenue": "收入(估计)",
+    "todays_schedule": "今日日程",
+    "popular_services": "热门服务",
+    "barber_stats": "理发师统计",
+    "no_bookings": "未找到预约",
+    "no_upcoming": "没有即将到来的预约",
+    "no_data": "暂无数据",
+    "search": "按姓名或电话搜索",
+    "all_barbers": "所有理发师",
+    "all_statuses": "所有状态",
+    "reset": "重置",
+    "showing": "显示",
+    "of": "/",
+    "records": "条记录",
+    "new_booking": "新预约",
+    "select_service": "选择服务",
+    "select_barber": "选择理发师",
+    "client_name": "客户姓名",
+    "phone": "电话",
+    "date": "日期",
+    "time": "时间",
+    "reason": "原因",
+    "working_days": "工作日",
+    "blocks": "封锁",
+    "day_off": "休息日",
+    "add_block": "添加封锁",
+    "no_blocks": "没有封锁",
+    "general": "基本",
+    "hours": "营业时间",
+    "security": "安全",
+    "password": "密码",
+    "confirm_delete": "删除此项目?",
+    "cannot_undo": "此操作无法撤销",
+    "call": "致电",
+    "status_pending": "待处理",
+    "status_confirmed": "已确认",
+    "status_arrived": "已到达",
+    "status_noshow": "未出现",
+    "status_cancelled": "已取消"
+  }
 }
