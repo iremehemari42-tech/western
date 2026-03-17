@@ -2,26 +2,30 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
+import { useI18n, LOCALES } from "@/i18n";
 import Link from "next/link";
 import {
   Calendar, Scissors, Users, BarChart3,
-  Settings, LogOut, Menu, X, Clock 
+  Settings, LogOut, Menu, X, Clock
 } from "lucide-react";
-
-const NAV = [
-  { href: "/admin/dashboard",   icon: BarChart3,  label: "Статистика"  },
-  { href: "/admin/bookings",    icon: Calendar,   label: "Записи"      },
-  { href: "/admin/services",    icon: Scissors,   label: "Услуги"      },
-  { href: "/admin/barbers",     icon: Users,      label: "Мастера"     },
-  { href: "/admin/schedules",   icon: Clock,      label: "Расписание"  },
-  { href: "/admin/settings",    icon: Settings,   label: "Настройки"   },
-];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
+  const { t, locale, setLocale } = useI18n();
   const [authed, setAuthed] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const adminLocales = LOCALES.filter(l => ["en", "km", "zh"].includes(l.code));
+
+  const NAV = [
+    { href: "/admin/dashboard", icon: BarChart3, label: t("admin.stats")     },
+    { href: "/admin/bookings",  icon: Calendar,  label: t("admin.bookings")  },
+    { href: "/admin/services",  icon: Scissors,  label: t("admin.services")  },
+    { href: "/admin/barbers",   icon: Users,     label: t("admin.barbers")   },
+    { href: "/admin/schedules", icon: Clock,     label: t("admin.schedules") },
+    { href: "/admin/settings",  icon: Settings,  label: t("admin.settings")  },
+  ];
 
   useEffect(() => {
     if (pathname === "/admin") { setAuthed(true); return; }
@@ -74,20 +78,39 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           ))}
         </nav>
 
+        {/* Language switcher */}
+        <div className="px-4 pb-3 pt-2 border-t border-[rgba(201,150,58,0.1)]">
+          <div className="font-heading text-[10px] tracking-widest uppercase text-[rgba(245,240,232,0.35)] mb-2">
+            {t("admin.language")}
+          </div>
+          <div className="flex gap-1">
+            {adminLocales.map(l => (
+              <button
+                key={l.code}
+                onClick={() => setLocale(l.code)}
+                className={"flex-1 py-1.5 rounded text-xs font-heading tracking-wide transition-all flex items-center justify-center gap-1 " + (locale === l.code ? "bg-[rgba(201,150,58,0.2)] text-[#c9963a] border border-[rgba(201,150,58,0.3)]" : "text-[rgba(245,240,232,0.4)] hover:text-[#f5f0e8]")}
+              >
+                <span>{l.flag}</span>
+                <span className="hidden lg:inline text-[10px]">{l.code.toUpperCase()}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Bottom */}
-        <div className="p-4 border-t border-[rgba(201,150,58,0.15)] space-y-2">
+        <div className="p-4 border-t border-[rgba(201,150,58,0.15)] space-y-1">
           <Link
             href="/"
             className="flex items-center gap-3 px-4 py-2 text-[rgba(245,240,232,0.4)] hover:text-[#f5f0e8] text-xs font-heading tracking-wide uppercase transition-colors"
           >
-            ← На сайт
+            ← {t("admin.back_to_site")}
           </Link>
           <button
             onClick={logout}
             className="flex items-center gap-3 px-4 py-2 text-[rgba(245,240,232,0.4)] hover:text-[#f5f0e8] text-xs font-heading tracking-wide uppercase transition-colors w-full"
           >
             <LogOut className="w-4 h-4" />
-            Выйти
+            {t("admin.logout")}
           </button>
         </div>
       </aside>
@@ -99,7 +122,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
       {/* Main */}
       <div className="flex-1 lg:ml-60 flex flex-col min-h-screen">
-        {/* Top bar */}
         <header className="sticky top-0 z-30 bg-[#1a1a1a] border-b border-[rgba(201,150,58,0.15)] px-6 py-4 flex items-center justify-between lg:hidden">
           <span className="font-display text-lg font-bold text-[#f5f0e8]">Admin</span>
           <button onClick={() => setSidebarOpen(!sidebarOpen)} className="text-[#c9963a]">
