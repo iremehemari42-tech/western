@@ -106,7 +106,8 @@ export default function AdminSettings() {
     }
 	console.log("Settings saved!");
     setSaved(true);
-    setTimeout(() => setSaved(false), 2500);
+	await fetchSettings();
+	setTimeout(() => setSaved(false), 2500);
   };
 
   const updateHours = (day: DayKey, field: string, value: string | boolean) => {
