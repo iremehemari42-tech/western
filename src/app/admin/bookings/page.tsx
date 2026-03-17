@@ -208,21 +208,17 @@ export default function AdminBookings() {
                         </td>
                         <td className="px-4 py-3 text-sm text-[rgba(245,240,232,0.7)]">{b.barber_name}</td>
                         <td className="px-4 py-3">
-                          <div className="relative">
-                            <button onClick={() => setOpenStatusMenu(openStatusMenu === b.id ? null : b.id)} className={"flex items-center gap-1 text-[10px] font-heading tracking-wider uppercase px-2 py-1 rounded border " + st.color}>
-                              {st.label}<ChevronDown className="w-3 h-3" />
-                            </button>
-                            {openStatusMenu === b.id && (
-                              <div className="absolute bottom-full left-0 mb-1 w-36 bg-[#222] border border-[rgba(201,150,58,0.2)] rounded shadow-xl z-50 overflow-hidden">
-                                {STATUSES.map(s => (
-                                  <button key={s.key} onClick={() => updateStatus(b.id, s.key)} className={"w-full flex items-center gap-2 px-3 py-2 text-xs text-left hover:bg-[rgba(201,150,58,0.1)] transition-colors " + (b.status === s.key ? "text-[#c9963a]" : "text-[rgba(245,240,232,0.7)]")}>
-                                    {b.status === s.key ? <Check className="w-3 h-3" /> : <span className="w-3" />}{s.label}
-                                  </button>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        </td>
+						  <select
+							value={b.status}
+							onChange={e => updateStatus(b.id, e.target.value)}
+							className={"text-[10px] font-heading tracking-wider uppercase px-2 py-1 rounded border outline-none cursor-pointer " + st.color}
+							style={{background: "#222"}}
+						  >
+							{STATUSES.map(s => (
+							  <option key={s.key} value={s.key}>{s.label}</option>
+							))}
+						  </select>
+						</td>
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2">
                             <button onClick={() => { setRescheduleId(b.id); setRescheduleDate(null); setRescheduleTime(""); }} className="text-xs text-[rgba(245,240,232,0.4)] hover:text-[#c9963a] transition-colors font-heading tracking-wide uppercase">Перенести</button>
