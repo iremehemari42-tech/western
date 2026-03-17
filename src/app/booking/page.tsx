@@ -36,10 +36,16 @@ function BookingForm() {
   const service = services.find((s) => s.id === selectedService);
   const barber = barbers.find((b) => b.id === selectedBarber);
 
-  const availableSlots =
-    selectedBarber && selectedDate && service
-      ? getAvailableSlots(selectedBarber, formatDateValue(selectedDate), service.duration)
-      : [];
+  const [availableSlots, setAvailableSlots] = useState<string[]>([]);
+
+useEffect(() => {
+  if (selectedBarber && selectedDate && service) {
+    getAvailableSlots(selectedBarber, formatDateValue(selectedDate), service.duration)
+      .then(setAvailableSlots);
+  } else {
+    setAvailableSlots([]);
+  }
+}, [selectedBarber, selectedDate, service]);
 
   const canProceed = [
     selectedService !== "",
@@ -49,56 +55,59 @@ function BookingForm() {
     clientName.trim() !== "" && clientPhone.trim() !== "",
   ];
 
-  const handleSubmit = async () => {
-    if (!selectedDate || !service) return;
+const handleSubmit = async () => {
+  if (!selectedDate || !service) return;
 
-    const dateStr = formatDateValue(selectedDate);
+  const dateStr = formatDateValue(selectedDate);
+  const barberObj = barbers.find((b) => b.id === selectedBarber);
 
-    if (!isSlotAvailable(selectedBarber, dateStr, selectedTime)) {
+  setSubmitting(true);
+  setError("");
+
+  try {
+    await createBooking({
+      serviceId: selectedService,
+      serviceName: t(service.nameKey),
+      barberId: selectedBarber,
+      barberName: barberObj?.name || "Any Available",
+      date: dateStr,
+      time: selectedTime,
+      duration: service.duration,
+      clientName: clientName.trim(),
+      clientPhone: clientPhone.trim(),
+    });
+
+    // Google Calendar
+    try {
+      await fetch("/api/booking/calendar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          service: t(service.nameKey),
+          barberName: barberObj?.name || "Any Available",
+          clientName,
+          clientPhone,
+          date: dateStr,
+          time: selectedTime,
+          duration: service.duration,
+        }),
+      });
+    } catch {
+      console.warn("Calendar sync skipped");
+    }
+
+    setConfirmed(true);
+  } catch (err: unknown) {
+    if (err instanceof Error && err.message === "slot_taken") {
       setError(t("booking.slot_taken"));
       setStep(4);
-      return;
+    } else {
+      setError(t("common.error"));
     }
-
-    setSubmitting(true);
-    setError("");
-
-    try {
-      // Create booking locally
-      createBooking({
-        serviceId: selectedService,
-        barberId: selectedBarber,
-        date: dateStr,
-        time: selectedTime,
-        clientName: clientName.trim(),
-        clientPhone: clientPhone.trim(),
-      });
-
-      // Google Calendar integration via API
-      try {
-        await fetch("/api/booking/calendar", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            service: t(service.nameKey),
-            barberName: barber?.name || "Any Barber",
-            clientName,
-            clientPhone,
-            date: dateStr,
-            time: selectedTime,
-            duration: service.duration,
-          }),
-        });
-      } catch {
-        // Calendar integration is optional — booking still succeeds
-        console.warn("Calendar sync skipped");
-      }
-
-      setConfirmed(true);
-    } finally {
-      setSubmitting(false);
-    }
-  };
+  } finally {
+    setSubmitting(false);
+  }
+};
 
   const stepLabels = [
     t("booking.step1"),

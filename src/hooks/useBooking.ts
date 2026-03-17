@@ -1,107 +1,128 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { format, addDays, isBefore, startOfDay } from "date-fns";
-import { TIME_SLOTS, type Booking } from "@/data/booking";
-
-// Simulated booking storage (in production, replace with API/database)
-const STORAGE_KEY = "wbs_bookings";
-
-function loadBookings(): Booking[] {
-  if (typeof window === "undefined") return [];
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-  } catch {
-    return [];
-  }
-}
-
-function saveBookings(bookings: Booking[]): void {
-  if (typeof window === "undefined") return;
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
-}
+import { addDays, startOfDay } from "date-fns";
+import { format } from "date-fns";
+import { supabase } from "@/lib/supabase";
+import { TIME_SLOTS } from "@/data/booking";
 
 export function useBooking() {
-  const [bookings, setBookings] = useState<Booking[]>(() => loadBookings());
+  const [loading, setLoading] = useState(false);
 
-  // Get booked time slots for a specific barber + date
-  const getBookedSlots = useCallback(
-    (barberId: string, date: string): string[] => {
-      return bookings
-        .filter(
-          (b) =>
-            b.barberId === barberId &&
-            b.date === date &&
-            b.status !== "cancelled"
-        )
-        .map((b) => b.time);
-    },
-    [bookings]
-  );
+  // Получить занятые слоты для барбера на дату
+  const getBookedSlots = useCallback(async (
+    barberId: string,
+    date: string
+  ): Promise<{ time: string; duration: number }[]> => {
+    if (barberId === "any") return [];
 
-  // Get available time slots (filter out booked ones)
-  const getAvailableSlots = useCallback(
-    (barberId: string, date: string, serviceDuration: number): string[] => {
-      const booked = getBookedSlots(
-        barberId === "any" ? "" : barberId,
-        date
-      );
+    const { data } = await supabase
+      .from("bookings")
+      .select("time, duration")
+      .eq("barber_id", barberId)
+      .eq("date", date)
+      .neq("status", "cancelled");
 
-      // Filter by opening hours based on day of week
-      const dayOfWeek = new Date(date).getDay(); // 0 = Sunday
-      let openHour = 9, closeHour = 20;
-      if (dayOfWeek === 6) { openHour = 8; closeHour = 21; }
-      if (dayOfWeek === 0) { closeHour = 18; }
+    return data || [];
+  }, []);
 
-      return TIME_SLOTS.filter((slot) => {
-        const [h, m] = slot.split(":").map(Number);
-        const slotMinutes = h * 60 + m;
-        const openMinutes = openHour * 60;
-        const closeMinutes = closeHour * 60 - serviceDuration;
+  // Проверить занят ли слот с учётом длительности
+  const isSlotBlocked = (
+    slotTime: string,
+    bookedSlots: { time: string; duration: number }[],
+    newDuration: number
+  ): boolean => {
+    const [sh, sm] = slotTime.split(":").map(Number);
+    const slotMinutes = sh * 60 + sm;
 
-        if (slotMinutes < openMinutes || slotMinutes > closeMinutes) return false;
-        if (barberId !== "any" && booked.includes(slot)) return false;
+    for (const booked of bookedSlots) {
+      const [bh, bm] = booked.time.split(":").map(Number);
+      const bookedStart = bh * 60 + bm;
+      const bookedEnd = bookedStart + booked.duration;
+
+      // Новая запись пересекается с существующей?
+      const newEnd = slotMinutes + newDuration;
+      if (slotMinutes < bookedEnd && newEnd > bookedStart) {
         return true;
-      });
-    },
-    [getBookedSlots]
-  );
+      }
+    }
+    return false;
+  };
 
-  // Create a new booking
-  const createBooking = useCallback(
-    (data: Omit<Booking, "id" | "createdAt" | "status">): Booking => {
-      const booking: Booking = {
-        ...data,
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-        status: "confirmed",
-        createdAt: new Date().toISOString(),
-      };
+  // Получить доступные слоты
+  const getAvailableSlots = useCallback(async (
+    barberId: string,
+    date: string,
+    serviceDuration: number
+  ): Promise<string[]> => {
+    const bookedSlots = await getBookedSlots(barberId, date);
 
-      const updated = [...bookings, booking];
-      setBookings(updated);
-      saveBookings(updated);
+    const dayOfWeek = new Date(date).getDay();
+    let openHour = 9, closeHour = 20;
+    if (dayOfWeek === 6) { openHour = 8; closeHour = 21; }
+    if (dayOfWeek === 0) { closeHour = 18; }
+
+    return TIME_SLOTS.filter((slot) => {
+      const [h, m] = slot.split(":").map(Number);
+      const slotMinutes = h * 60 + m;
+      const openMinutes = openHour * 60;
+      const closeMinutes = closeHour * 60 - serviceDuration;
+
+      if (slotMinutes < openMinutes || slotMinutes > closeMinutes) return false;
+      if (isSlotBlocked(slot, bookedSlots, serviceDuration)) return false;
+      return true;
+    });
+  }, [getBookedSlots]);
+
+  // Создать запись
+  const createBooking = useCallback(async (data: {
+    serviceId: string;
+    serviceName: string;
+    barberId: string;
+    barberName: string;
+    date: string;
+    time: string;
+    duration: number;
+    clientName: string;
+    clientPhone: string;
+  }) => {
+    setLoading(true);
+    try {
+      // Проверка на двойное бронирование
+      const bookedSlots = await getBookedSlots(data.barberId, data.date);
+      if (isSlotBlocked(data.time, bookedSlots, data.duration)) {
+        throw new Error("slot_taken");
+      }
+
+      const { data: booking, error } = await supabase
+        .from("bookings")
+        .insert({
+          service_id: data.serviceId,
+          service_name: data.serviceName,
+          barber_id: data.barberId,
+          barber_name: data.barberName,
+          client_name: data.clientName,
+          client_phone: data.clientPhone,
+          date: data.date,
+          time: data.time,
+          duration: data.duration,
+          status: "confirmed",
+        })
+        .select()
+        .single();
+
+      if (error) throw error;
       return booking;
-    },
-    [bookings]
-  );
+    } finally {
+      setLoading(false);
+    }
+  }, [getBookedSlots]);
 
-  // Check if a specific slot is available
-  const isSlotAvailable = useCallback(
-    (barberId: string, date: string, time: string): boolean => {
-      if (barberId === "any") return true;
-      const booked = getBookedSlots(barberId, date);
-      return !booked.includes(time);
-    },
-    [getBookedSlots]
-  );
-
-  // Min bookable date (today)
   const minDate = startOfDay(new Date());
-  // Max bookable date (60 days ahead)
   const maxDate = addDays(new Date(), 60);
 
   const isDateDisabled = (date: Date): boolean => {
-    return isBefore(date, minDate);
+    return date < minDate;
   };
 
   const formatDateDisplay = (date: Date): string =>
@@ -111,9 +132,8 @@ export function useBooking() {
     format(date, "yyyy-MM-dd");
 
   return {
-    bookings,
+    loading,
     getAvailableSlots,
-    isSlotAvailable,
     createBooking,
     minDate,
     maxDate,
