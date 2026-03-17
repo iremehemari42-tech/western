@@ -5,7 +5,7 @@ import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import {
   Calendar, Scissors, Users, BarChart3,
-  Settings, LogOut, Menu, X
+  Settings, LogOut, Menu, X, Clock 
 } from "lucide-react";
 
 const NAV = [
@@ -13,6 +13,7 @@ const NAV = [
   { href: "/admin/bookings",    icon: Calendar,   label: "Записи"      },
   { href: "/admin/services",    icon: Scissors,   label: "Услуги"      },
   { href: "/admin/barbers",     icon: Users,      label: "Мастера"     },
+  { href: "/admin/schedules",   icon: Clock,      label: "Расписание"  },
   { href: "/admin/settings",    icon: Settings,   label: "Настройки"   },
 ];
 
