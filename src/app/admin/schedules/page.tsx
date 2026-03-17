@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { supabase } from "@/lib/supabase";
-import { barbers } from "@/data/barbers";
+import { useBarbers } from "@/hooks/useBarbers";
 import { useI18n } from "@/i18n";
 import { Plus, X, Save, Check } from "lucide-react";
 
@@ -36,6 +36,7 @@ interface Block {
 
 export default function AdminSchedules() {
   const { t } = useI18n();
+  const { barbers } = useBarbers();
   const [schedules, setSchedules] = useState<Schedule[]>([]);
   const [blocks, setBlocks] = useState<Block[]>([]);
   const [selectedBarber, setSelectedBarber] = useState(barbers[0].id);

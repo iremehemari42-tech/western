@@ -4,10 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { Instagram, Award, Scissors } from "lucide-react";
 import { useI18n } from "@/i18n";
-import { barbers } from "@/data/barbers";
+import { useBarbers } from "@/hooks/useBarbers";
 
 export default function BarbersPage() {
   const { t } = useI18n();
+  const { barbers, loading } = useBarbers();
+  if (loading) return <div className="min-h-screen bg-[#1a1a1a] pt-28 flex items-center justify-center"><div className="text-[rgba(245,240,232,0.4)] font-heading tracking-wider uppercase">{t("common.loading")}</div></div>;
 
   return (
     <div className="min-h-screen bg-[#1a1a1a] pt-28">
@@ -71,7 +73,7 @@ export default function BarbersPage() {
 
                   {/* Bio */}
                   <p className="text-[rgba(245,240,232,0.6)] text-sm leading-relaxed mb-5">
-                    {t(barber.bioKey)}
+                    {barber.bio}
                   </p>
 
                   {/* Specialties */}

@@ -9,7 +9,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import { CheckCircle, ChevronRight, ChevronLeft, Clock, User, Calendar, Phone } from "lucide-react";
 import { useI18n } from "@/i18n";
 import { services } from "@/data/services";
-import { barbers } from "@/data/barbers";
+import { useBarbers } from "@/hooks/useBarbers";
 import { SHOP_CONFIG } from "@/data/booking";
 import { useSettings } from "@/hooks/useSettings";
 import { useBooking } from "@/hooks/useBooking";
@@ -40,6 +40,7 @@ function BookingForm() {
   const [error, setError] = useState("");
   const [availableSlots, setAvailableSlots] = useState<string[]>([]);
 
+  const { barbers } = useBarbers();
   const service = services.find((s) => s.id === selectedService);
   const barber = barbers.find((b) => b.id === selectedBarber);
 
