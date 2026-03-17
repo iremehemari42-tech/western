@@ -180,8 +180,8 @@ export default function AdminBookings() {
         <>
           {/* Desktop table */}
           <div className="hidden md:block bg-[#222] border border-[rgba(201,150,58,0.15)] rounded overflow-visible">
-            <div className="overflow-x-auto overflow-y-visible">
-              <table className="w-full">
+            <div style={{overflowX: "auto", overflowY: "visible"}}>
+              <table className="w-full" style={{borderCollapse: "separate"}}>
                 <thead>
                   <tr className="border-b border-[rgba(201,150,58,0.15)] bg-[#1a1a1a]">
                     {["Дата / Время","Клиент","Услуга","Мастер","Статус","Действия"].map(h => (
