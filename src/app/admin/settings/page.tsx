@@ -84,6 +84,7 @@ export default function AdminSettings() {
   };
 
   const handleSave = async () => {
+	console.log("Saving settings...", settings);
     const updates = [
       { key: "phone",     value: settings.phone     },
       { key: "whatsapp",  value: settings.whatsapp  },
@@ -103,7 +104,7 @@ export default function AdminSettings() {
     for (const item of updates) {
       await supabase.from("settings").upsert({ key: item.key, value: item.value, updated_at: new Date().toISOString() });
     }
-
+	console.log("Settings saved!");
     setSaved(true);
     setTimeout(() => setSaved(false), 2500);
   };
