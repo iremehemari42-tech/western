@@ -138,7 +138,7 @@ export default function AdminBarbers() {
               ].map(({ label, field, placeholder }) => (
                 <div key={field}>
                   <label className="block font-heading text-xs tracking-widest uppercase text-[rgba(245,240,232,0.5)] mb-2">{label}</label>
-                  <input value={(editing as Record<string,unknown>)[field] as string || ""} onChange={e => setEditing(ed => ed ? {...ed, [field]: e.target.value} : ed)}
+                  <input value={(editing as unknown as Record<string,string>)[field] || ""} onChange={e => setEditing(ed => ed ? {...ed, [field]: e.target.value} : ed)}
                     placeholder={placeholder}
                     className="w-full bg-[#222] border border-[rgba(201,150,58,0.2)] focus:border-[#c9963a] rounded px-4 py-3 text-[#f5f0e8] text-sm outline-none" />
                 </div>

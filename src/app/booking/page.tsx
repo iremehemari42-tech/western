@@ -17,7 +17,7 @@ function BookingForm() {
   const { t } = useI18n();
   const searchParams = useSearchParams();
   const {
-    getAvailableSlots, createBooking, isSlotAvailable,
+    getAvailableSlots, createBooking,
     minDate, maxDate, isDateDisabled,
     formatDateDisplay, formatDateValue,
   } = useBooking();

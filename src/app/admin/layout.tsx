@@ -99,7 +99,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* Main */}
       <div className="flex-1 lg:ml-60 flex flex-col min-h-screen">
         {/* Top bar */}
-        <header className="bg-[#1a1a1a] border-b border-[rgba(201,150,58,0.15)] px-6 py-4 flex items-center justify-between lg:hidden">
+        <header className="sticky top-0 z-30 bg-[#1a1a1a] border-b border-[rgba(201,150,58,0.15)] px-6 py-4 flex items-center justify-between lg:hidden">
           <span className="font-display text-lg font-bold text-[#f5f0e8]">Admin</span>
           <button onClick={() => setSidebarOpen(!sidebarOpen)} className="text-[#c9963a]">
             {sidebarOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

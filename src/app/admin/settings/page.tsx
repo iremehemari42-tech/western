@@ -117,7 +117,7 @@ export default function AdminSettings() {
             <div key={field}>
               <label className="block font-heading text-xs tracking-widest uppercase text-[rgba(245,240,232,0.5)] mb-2">{label}</label>
               <input
-                value={(settings as Record<string,unknown>)[field] as string}
+                value={(settings as unknown as Record<string,string>)[field] || ""}
                 onChange={e => setSettings(s => ({...s, [field]: e.target.value}))}
                 placeholder={placeholder}
                 className="w-full bg-[#1a1a1a] border border-[rgba(201,150,58,0.2)] focus:border-[#c9963a] rounded px-4 py-3 text-[#f5f0e8] text-sm outline-none transition-colors"

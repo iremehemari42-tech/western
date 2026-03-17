@@ -7,11 +7,13 @@ import { Menu, X, Scissors } from "lucide-react";
 import { useI18n, LOCALES } from "@/i18n";
 
 export default function Navbar() {
+  const pathname = usePathname();
   const { t, locale, setLocale } = useI18n();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
-  const pathname = usePathname();
+
+  if (pathname?.startsWith("/admin")) return null;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -38,7 +40,6 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
-        {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group">
           <div className="w-9 h-9 bg-[#c9963a] rounded-sm flex items-center justify-center group-hover:bg-[#e2b05a] transition-colors">
             <Scissors className="w-5 h-5 text-[#1a1a1a]" />
@@ -49,7 +50,6 @@ export default function Navbar() {
           </div>
         </Link>
 
-        {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-8">
           {navLinks.map(({ href, key }) => (
             <Link
@@ -64,9 +64,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Right side */}
         <div className="flex items-center gap-3">
-          {/* Language Switcher */}
           <div className="relative">
             <button
               onClick={() => setLangOpen(!langOpen)}
@@ -94,26 +92,16 @@ export default function Navbar() {
             )}
           </div>
 
-          {/* Book Button (desktop) */}
-          <Link
-            href="/booking"
-            className="btn btn-primary hidden sm:inline-flex text-xs py-2.5 px-5"
-          >
+          <Link href="/booking" className="btn btn-primary hidden sm:inline-flex text-xs py-2.5 px-5">
             {t("nav.booking")}
           </Link>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            className="lg:hidden p-2 text-[#c9963a]"
-            onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
-          >
+          <button className="lg:hidden p-2 text-[#c9963a]" onClick={() => setOpen(!open)} aria-label="Toggle menu">
             {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
       {open && (
         <div className="lg:hidden bg-[#111] border-t border-[rgba(201,150,58,0.15)] px-4 py-6">
           <nav className="flex flex-col gap-4">
@@ -129,11 +117,7 @@ export default function Navbar() {
                 {t(key)}
               </Link>
             ))}
-            <Link
-              href="/booking"
-              onClick={() => setOpen(false)}
-              className="btn btn-primary mt-2"
-            >
+            <Link href="/booking" onClick={() => setOpen(false)} className="btn btn-primary mt-2">
               {t("nav.booking")}
             </Link>
           </nav>
