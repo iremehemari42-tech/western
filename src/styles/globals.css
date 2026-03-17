@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Oswald:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Design Tokens ─────────────────────────────────────── */
+:root {
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-oswald:   'Oswald', Impact, sans-serif;
+  --font-lato:     'Lato', system-ui, sans-serif;
+  --font-courier:  'Courier New', monospace;
+
+  /* Core palette */
+  --charcoal:   #1a1a1a;
+  --charcoal-2: #222222;
+  --charcoal-3: #2e2e2e;
+  --brass:      #c9963a;
+  --brass-l:    #e2b05a;
+  --brass-d:    #9a7228;
+  --cream:      #f5f0e8;
+  --cream-warm: #ede6d8;
+  --burgundy:   #8b1a2a;
+  --burg-l:     #a8263a;
+  --white:      #ffffff;
+
+  /* Semantic */
+  --bg:         var(--charcoal);
+  --surface:    var(--charcoal-2);
+  --surface-2:  var(--charcoal-3);
+  --accent:     var(--brass);
+  --text:       var(--cream);
+  --text-muted: rgba(245,240,232,0.6);
+  --border:     rgba(201,150,58,0.2);
+}
+
+/* ─── Base Reset ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--charcoal);
+  color: var(--cream);
+  font-family: var(--font-lato);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: var(--charcoal); }
+::-webkit-scrollbar-thumb { background: var(--brass-d); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brass); }
+
+/* ─── Selection ──────────────────────────────────────────────── */
+::selection { background: var(--brass); color: var(--charcoal); }
+
+/* ─── Barber Pole Stripe ─────────────────────────────────────── */
+.barber-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    #8b1a2a 0px,
+    #8b1a2a 8px,
+    #f5f0e8 8px,
+    #f5f0e8 16px,
+    #c9963a 16px,
+    #c9963a 24px
+  );
+  background-size: 34px 34px;
+  animation: stripe-scroll 4s linear infinite;
+}
+
+/* ─── Noise Grain Overlay ────────────────────────────────────── */
+.grain-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ─── Utility Classes ─────────────────────────────────────────── */
+.font-display  { font-family: var(--font-playfair); }
+.font-heading  { font-family: var(--font-oswald); }
+.font-body     { font-family: var(--font-lato); }
+
+.text-accent   { color: var(--brass); }
+.text-muted    { color: var(--text-muted); }
+.bg-surface    { background: var(--surface); }
+.bg-surface-2  { background: var(--surface-2); }
+
+.section-pad   { padding: 5rem 0; }
+@media (min-width: 768px) { .section-pad { padding: 7rem 0; } }
+
+/* Gold shimmer on hover */
+.gold-shimmer {
+  background: linear-gradient(90deg, var(--brass-d) 0%, var(--brass-l) 50%, var(--brass-d) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 2.5s linear infinite;
+}
+
+/* ─── Animations ─────────────────────────────────────────────── */
+@keyframes stripe-scroll {
+  0%   { background-position: 0 0; }
+  100% { background-position: 34px 34px; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes fade-up {
+  0%   { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.animate-fade-up { animation: fade-up 0.7s ease forwards; }
+.animate-fade-in { animation: fade-in 0.5s ease forwards; }
+
+/* Stagger helpers */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+
+/* ─── Button Base ─────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-oswald);
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.75rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--brass);
+  color: var(--charcoal);
+  border: 2px solid var(--brass);
+}
+.btn-primary:hover {
+  background: var(--brass-l);
+  border-color: var(--brass-l);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(201,150,58,0.35);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--cream);
+  border: 2px solid rgba(245,240,232,0.4);
+}
+.btn-outline:hover {
+  border-color: var(--brass);
+  color: var(--brass);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--brass);
+  border: 2px solid var(--brass);
+}
+.btn-ghost:hover {
+  background: var(--brass);
+  color: var(--charcoal);
+}
+
+/* ─── Card ────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  border-color: rgba(201,150,58,0.5);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+
+/* ─── Section Badge ───────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-oswald);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 1rem;
+}
+.badge::before, .badge::after {
+  content: '';
+  display: block;
+  width: 1.5rem;
+  height: 1px;
+  background: var(--brass);
+}
+
+/* ─── Divider ─────────────────────────────────────────────────── */
+.divider {
+  width: 3rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brass), var(--brass-d));
+  margin: 1rem auto;
+}
+
+/* React DatePicker override */
+.react-datepicker {
+  background: var(--charcoal-2) !important;
+  border: 1px solid var(--border) !important;
+  font-family: var(--font-lato) !important;
+  color: var(--cream) !important;
+  border-radius: 4px !important;
+}
+.react-datepicker__header {
+  background: var(--charcoal-3) !important;
+  border-bottom-color: var(--border) !important;
+}
+.react-datepicker__current-month,
+.react-datepicker__day-name { color: var(--brass) !important; }
+.react-datepicker__day {
+  color: var(--cream) !important;
+  border-radius: 2px !important;
+}
+.react-datepicker__day:hover { background: var(--brass-d) !important; }
+.react-datepicker__day--selected { background: var(--brass) !important; color: var(--charcoal) !important; }
+.react-datepicker__day--disabled { color: rgba(245,240,232,0.25) !important; }
+.react-datepicker__navigation-icon::before { border-color: var(--brass) !important; }

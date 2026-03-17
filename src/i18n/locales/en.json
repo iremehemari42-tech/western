@@ -1,0 +1,140 @@
+{
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "barbers": "Barbers",
+    "gallery": "Gallery",
+    "booking": "Book Now",
+    "contacts": "Contacts"
+  },
+  "hero": {
+    "tagline": "Since 2018 · Phnom Penh",
+    "title": "The Art of",
+    "title_accent": "Classic Grooming",
+    "subtitle": "Where tradition meets modern style. Premium cuts, hot towel shaves, and expert grooming in the heart of Phnom Penh.",
+    "cta_book": "Book an Appointment",
+    "cta_services": "Our Services",
+    "scroll": "Scroll Down"
+  },
+  "intro": {
+    "badge": "Est. 2018",
+    "title": "Western Craftsmanship,\nEastern Heart",
+    "body": "We bring the authentic Western barbershop experience to Phnom Penh. From precision fades to classic straight razor shaves, every service is performed with care, expertise, and a passion for the craft.",
+    "stat1_num": "5000+",
+    "stat1_label": "Happy Clients",
+    "stat2_num": "4",
+    "stat2_label": "Master Barbers",
+    "stat3_num": "6+",
+    "stat3_label": "Years of Excellence"
+  },
+  "services": {
+    "badge": "What We Offer",
+    "title": "Our Services",
+    "subtitle": "Every service crafted with precision and care",
+    "from": "From",
+    "min": "min",
+    "book_this": "Book This Service",
+    "view_all": "View All Services",
+    "mens_haircut": {
+      "name": "Men's Haircut",
+      "description": "A precision cut tailored to your face shape and lifestyle. Includes consultation, wash, cut, and styling with premium products."
+    },
+    "haircut_beard": {
+      "name": "Haircut + Beard",
+      "description": "Our most popular combo. Full haircut paired with expert beard shaping, trimming and hot towel finish."
+    },
+    "kids_haircut": {
+      "name": "Kids Haircut",
+      "description": "Patient, fun service for boys under 12. We make sure every kid leaves looking sharp and feeling cool."
+    },
+    "wash_styling": {
+      "name": "Wash + Styling",
+      "description": "Deep cleanse with premium shampoo, conditioning treatment, blow-dry and expert styling for any occasion."
+    },
+    "mustache_grooming": {
+      "name": "Mustache Grooming",
+      "description": "Define and shape your mustache with precision. Includes trimming, waxing options, and hot towel treatment."
+    }
+  },
+  "barbers": {
+    "badge": "Meet The Team",
+    "title": "Our Barbers",
+    "subtitle": "Skilled craftsmen dedicated to their art",
+    "years_exp": "yrs exp.",
+    "book_with": "Book with",
+    "james": {
+      "bio": "James founded Western Barber Shop with one mission: bring old-school craft to a new world. Trained in London and New York, he specializes in classic cuts and precise straight razor work."
+    },
+    "david": {
+      "bio": "David brings a unique blend of Eastern and Western styling techniques. His attention to detail and ability to work with all hair types makes him a client favorite."
+    },
+    "marcus": {
+      "bio": "Marcus is the go-to artist for skin fades and creative hair designs. His geometric precision and eye for style set him apart in the craft."
+    },
+    "alex": {
+      "bio": "Alex is our vintage grooming specialist. From 1920s pompadours to modern quiffs, he knows how to honor tradition while keeping it fresh."
+    }
+  },
+  "gallery": {
+    "badge": "Our Work",
+    "title": "The Gallery",
+    "subtitle": "Each cut tells a story",
+    "filter_all": "All",
+    "filter_cuts": "Cuts",
+    "filter_beards": "Beards",
+    "filter_styles": "Styles"
+  },
+  "booking": {
+    "badge": "Reserve Your Spot",
+    "title": "Book an Appointment",
+    "subtitle": "Simple, fast, and confirmed instantly",
+    "step1": "Choose Service",
+    "step2": "Choose Barber",
+    "step3": "Pick a Date",
+    "step4": "Pick a Time",
+    "step5": "Your Details",
+    "any_barber": "Any Available Barber",
+    "select_service": "Select a service",
+    "select_barber": "Select a barber",
+    "name_label": "Your Full Name",
+    "name_placeholder": "John Smith",
+    "phone_label": "Phone Number",
+    "phone_placeholder": "+855 12 345 678",
+    "confirm": "Confirm Booking",
+    "submitting": "Booking...",
+    "success_title": "Booking Confirmed!",
+    "success_body": "We'll see you on {date} at {time}. You'll receive a confirmation shortly.",
+    "whatsapp": "Book via WhatsApp",
+    "whatsapp_message": "Hello! I would like to book a haircut at Western Barber Shop.",
+    "no_slots": "No available slots for this day",
+    "slot_taken": "This slot is already booked"
+  },
+  "contacts": {
+    "badge": "Find Us",
+    "title": "Contact & Location",
+    "address_label": "Address",
+    "address": "Street 240, BKK1\nPhnom Penh, Cambodia",
+    "phone_label": "Phone",
+    "hours_label": "Opening Hours",
+    "hours": {
+      "mon_fri": "Mon – Fri: 9:00 AM – 8:00 PM",
+      "saturday": "Saturday: 8:00 AM – 9:00 PM",
+      "sunday": "Sunday: 9:00 AM – 6:00 PM"
+    },
+    "follow": "Follow Us",
+    "get_directions": "Get Directions"
+  },
+  "footer": {
+    "tagline": "Premium grooming in the heart of Phnom Penh.",
+    "rights": "All rights reserved.",
+    "links": "Quick Links",
+    "social": "Follow Us"
+  },
+  "common": {
+    "usd": "$",
+    "loading": "Loading...",
+    "error": "Something went wrong. Please try again.",
+    "back": "Back",
+    "popular": "Popular"
+  }
+}

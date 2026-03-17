@@ -1,0 +1,140 @@
+{
+  "nav": {
+    "home": "首页",
+    "services": "服务",
+    "barbers": "理发师",
+    "gallery": "作品集",
+    "booking": "预约",
+    "contacts": "联系我们"
+  },
+  "hero": {
+    "tagline": "2018年创立 · 金边",
+    "title": "经典美容",
+    "title_accent": "艺术之道",
+    "subtitle": "传统与现代风格的完美融合。在金边中心享受顶级剪发、热毛巾刮脸和专业护理服务。",
+    "cta_book": "预约服务",
+    "cta_services": "我们的服务",
+    "scroll": "向下滚动"
+  },
+  "intro": {
+    "badge": "成立于2018年",
+    "title": "西方工艺，\n东方情怀",
+    "body": "我们将正宗的西方理发店体验带到金边。从精准的渐变剪发到经典直刀刮脸，每项服务都以关爱、专业技术和对工艺的热情来完成。",
+    "stat1_num": "5000+",
+    "stat1_label": "满意客户",
+    "stat2_num": "4",
+    "stat2_label": "首席理发师",
+    "stat3_num": "6+",
+    "stat3_label": "年卓越服务"
+  },
+  "services": {
+    "badge": "我们提供的服务",
+    "title": "我们的服务",
+    "subtitle": "每项服务都以精准和关爱完成",
+    "from": "起",
+    "min": "分钟",
+    "book_this": "预约此服务",
+    "view_all": "查看所有服务",
+    "mens_haircut": {
+      "name": "男士理发",
+      "description": "根据您的脸型和生活方式量身定制的精准剪发。包括咨询、洗发、剪发和使用高端产品造型。"
+    },
+    "haircut_beard": {
+      "name": "理发 + 胡须护理",
+      "description": "我们最受欢迎的组合服务。完整理发搭配专业胡须造型、修剪和热毛巾收尾。"
+    },
+    "kids_haircut": {
+      "name": "儿童理发",
+      "description": "为12岁以下男孩提供耐心有趣的服务。我们确保每个孩子离开时都看起来帅气、感觉很酷。"
+    },
+    "wash_styling": {
+      "name": "洗发 + 造型",
+      "description": "使用高端洗发水深层清洁、护发素护理、吹干和专业造型，适合任何场合。"
+    },
+    "mustache_grooming": {
+      "name": "胡须修整",
+      "description": "精准修整和塑造胡须。包括修剪、蜡选项和热毛巾护理。"
+    }
+  },
+  "barbers": {
+    "badge": "认识我们的团队",
+    "title": "我们的理发师",
+    "subtitle": "专注于技艺的熟练工匠",
+    "years_exp": "年经验",
+    "book_with": "预约",
+    "james": {
+      "bio": "James创立西方理发店，使命只有一个：将老派工艺带入新世界。在伦敦和纽约受训，专注于经典剪发和精准直刀刮脸。"
+    },
+    "david": {
+      "bio": "David融合了东西方造型技术。他对细节的关注和处理各类发质的能力使他深受客户喜爱。"
+    },
+    "marcus": {
+      "bio": "Marcus是皮肤渐变和创意发型设计的专家艺术家。几何精准度和时尚眼光使他在业内独树一帜。"
+    },
+    "alex": {
+      "bio": "Alex是我们的复古造型专家。从1920年代的飞机头到现代垂直发型，他懂得如何尊重传统同时保持新鲜感。"
+    }
+  },
+  "gallery": {
+    "badge": "我们的作品",
+    "title": "作品集",
+    "subtitle": "每一次剪发都讲述一个故事",
+    "filter_all": "全部",
+    "filter_cuts": "剪发",
+    "filter_beards": "胡须",
+    "filter_styles": "造型"
+  },
+  "booking": {
+    "badge": "预留您的位置",
+    "title": "预约服务",
+    "subtitle": "简单、快速，即时确认",
+    "step1": "选择服务",
+    "step2": "选择理发师",
+    "step3": "选择日期",
+    "step4": "选择时间",
+    "step5": "您的信息",
+    "any_barber": "任意可用理发师",
+    "select_service": "选择服务",
+    "select_barber": "选择理发师",
+    "name_label": "您的姓名",
+    "name_placeholder": "张三",
+    "phone_label": "电话号码",
+    "phone_placeholder": "+855 12 345 678",
+    "confirm": "确认预约",
+    "submitting": "预约中...",
+    "success_title": "预约已确认！",
+    "success_body": "我们将在{date} {time}恭候您的到来。",
+    "whatsapp": "通过WhatsApp预约",
+    "whatsapp_message": "您好！我想在Western Barber Shop预约理发服务。",
+    "no_slots": "今天没有可用时段",
+    "slot_taken": "此时段已被预约"
+  },
+  "contacts": {
+    "badge": "找到我们",
+    "title": "联系方式与位置",
+    "address_label": "地址",
+    "address": "240街, BKK1\n金边, 柬埔寨",
+    "phone_label": "电话",
+    "hours_label": "营业时间",
+    "hours": {
+      "mon_fri": "周一至周五：上午9:00 – 晚上8:00",
+      "saturday": "周六：上午8:00 – 晚上9:00",
+      "sunday": "周日：上午9:00 – 下午6:00"
+    },
+    "follow": "关注我们",
+    "get_directions": "获取路线"
+  },
+  "footer": {
+    "tagline": "金边中心的高端美容服务。",
+    "rights": "版权所有。",
+    "links": "快速链接",
+    "social": "关注我们"
+  },
+  "common": {
+    "usd": "$",
+    "loading": "加载中...",
+    "error": "出现问题，请重试。",
+    "back": "返回",
+    "popular": "热门"
+  }
+}
