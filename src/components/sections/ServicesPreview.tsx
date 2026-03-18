@@ -3,11 +3,22 @@
 import Link from "next/link";
 import { Clock, ArrowRight } from "lucide-react";
 import { useI18n } from "@/i18n";
-import { services } from "@/data/services";
+import { useServices } from "@/hooks/useServices";
 
 export default function ServicesPreview() {
   const { t } = useI18n();
+  const { services, loading } = useServices();
   const preview = services.slice(0, 3);
+
+  if (loading) return (
+    <section className="section-pad bg-[#111]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex justify-center items-center h-48">
+        <div className="text-[rgba(245,240,232,0.4)] font-heading tracking-wider uppercase text-sm">
+          {t("common.loading")}
+        </div>
+      </div>
+    </section>
+  );
 
   return (
     <section className="section-pad bg-[#111]">
@@ -46,12 +57,12 @@ export default function ServicesPreview() {
 
               {/* Name */}
               <h3 className="font-heading text-xl tracking-wide text-[#f5f0e8] mb-3">
-                {t(svc.nameKey)}
+                {svc.name}
               </h3>
 
               {/* Description */}
               <p className="text-[rgba(245,240,232,0.6)] text-sm leading-relaxed mb-6">
-                {t(svc.descriptionKey)}
+                {svc.description}
               </p>
 
               {/* Footer */}

@@ -3,18 +3,28 @@
 import Link from "next/link";
 import { Clock, CheckCircle } from "lucide-react";
 import { useI18n } from "@/i18n";
-import { services } from "@/data/services";
+import { useServices } from "@/hooks/useServices";
 import { SHOP_CONFIG } from "@/data/booking";
 
 export default function ServicesPage() {
   const { t } = useI18n();
+  const { services, loading } = useServices();
 
   const categories = [
     { key: "hair",  label: "Hair",  icon: "✂️" },
-    { key: "combo", label: "Combo", icon: "💈" },
+    { key: "combo", label: "Combo", icon: "🧴" },
     { key: "beard", label: "Beard", icon: "🪒" },
     { key: "kids",  label: "Kids",  icon: "👦" },
+    { key: "extra", label: "Extra", icon: "⭐" },
   ];
+
+  if (loading) return (
+    <div className="min-h-screen bg-[#1a1a1a] pt-28 flex items-center justify-center">
+      <div className="text-[rgba(245,240,232,0.4)] font-heading tracking-wider uppercase">
+        {t("common.loading")}
+      </div>
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-[#1a1a1a] pt-28">
@@ -70,11 +80,11 @@ export default function ServicesPage() {
                     <div className="text-4xl mb-5">{svc.icon}</div>
 
                     <h3 className="font-heading text-xl tracking-wide text-[#f5f0e8] mb-3 uppercase">
-                      {t(svc.nameKey)}
+                      {svc.name}
                     </h3>
 
                     <p className="text-[rgba(245,240,232,0.6)] text-sm leading-relaxed mb-6">
-                      {t(svc.descriptionKey)}
+                      {svc.description}
                     </p>
 
                     {/* Includes */}
